@@ -1,0 +1,306 @@
+/* Theming */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap');
+
+:root{
+    --white: #EEEEEE;
+    --black: #0F0E0E;
+    --gray: #85888C;
+    --blue: #468A9A;
+    --red: #541212;
+
+} /* variables*/
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    font-family: "Inter", sans-serif;
+    color: white;
+}
+
+.artists-cards {
+    margin: 0;
+    display: grid;
+    grid-template-rows: 500px 100px;
+    grid-template-columns: 1fr 30px 30px 30px 30px 30px 1fr;
+    align-items: center;
+    justify-items: center;
+}
+
+a {
+    text-decoration: none;
+    color: var(--white);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Header */
+.header {
+    background-color: var(--black);
+    box-shadow: 1px 1px 5px 0px var(--white);
+    top: 0;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* Logo */
+.logo {
+    display: inline-block;
+    font-family: "Abril Fatface", sans-serif;
+    color: var(--blue);
+    font-size: 60px;
+    margin-left: 10px;
+}
+
+/* Nav menu */
+.nav {
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    background-color: var(--black);
+    overflow: hidden;
+}
+
+.menu a {
+    display: block;
+    padding: 30px;
+    color: var(--white);
+}
+
+.menu a:hover {
+    background-color: var(--gray);
+}
+
+.nav {
+    max-height: 0;
+    transition: max-height .5s ease-out;
+}
+
+/* Menu Icon */
+.hamb{
+    cursor: pointer;
+    float: right;
+    padding: 40px 20px;
+} /* Style label tag */
+
+.hamb-line {
+    background: var(--white);
+    display: block;
+    height: 2px;
+    position: relative;
+    width: 24px;
+
+} /* Style span tag */
+
+.hamb-line::before,
+.hamb-line::after{
+    background: var(--white);
+    content: '';
+    display: block;
+    height: 100%;
+    position: absolute;
+    transition: all .2s ease-out;
+    width: 100%;
+}
+
+.hamb-line::before{
+    top: 5px;
+}
+
+.hamb-line::after{
+    top: -5px;
+}
+
+.side-menu {
+    display: none;
+} /* Hide checkbox */
+
+/* Toggle menu icon */
+.side-menu:checked ~ nav{
+    max-height: 100%;
+}
+
+.side-menu:checked ~ .hamb .hamb-line {
+    background: transparent;
+}
+
+
+.side-menu:checked ~ .hamb .hamb-line::before {
+    transform: rotate(-45deg);
+    top:0;
+}
+
+.side-menu:checked ~ .hamb .hamb-line::after {
+    transform: rotate(45deg);
+    top:0;
+}
+
+body:has(.side-menu:checked) {
+  overflow: hidden;
+}
+
+/* Responsiveness */
+@media (min-width: 768px) {
+    .nav {
+        z-index: 30000;
+        max-height: none;
+        top: 0;
+        position: relative;
+        float: right;
+        width: fit-content;
+        background-color: transparent;
+    }
+
+    .menu li {
+        z-index: 300000;
+        float: left;
+    }
+
+    .menu a:hover {
+        background-color: var(--black);
+        color: var(--gray);
+    }
+
+    .hamb{
+        display: none;
+    }
+}
+
+
+#carousel {
+  grid-row: 1 / 2;
+  grid-column: 1 / 8;
+  width: 100vw;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  perspective: 600px;
+  --items: 5;
+  --middle: 3;
+  --position: 1;
+  /* pointer-events: none; */
+}
+
+.item {
+  position: absolute;
+  width: 300px;
+  height: 400px;
+  border-radius: 10px;
+  background-color: coral;
+  --r: calc(var(--position) - var(--offset));
+  --abs: max(calc(var(--r) * -1), var(--r));
+  transition: all 0.25s linear;
+  transform: rotateY(calc(-10deg * var(--r)))
+    translateX(calc(-300px * var(--r)));
+  z-index: calc((var(--position) - var(--abs)));
+  color: white;
+}
+
+.item:nth-of-type(1) {
+  --offset: 1;
+  background-color: #90f1ef;
+  background: 
+    url("./assets/keshi_photo_2.jpg");
+  background-size: cover;
+  position: relative;
+}
+
+.item:nth-of-type(2) {
+  --offset: 2;
+  background-color: #ff70a6;
+  background: 
+    url("./assets/wagakki_band_photo_4.jpg");
+  background-size: cover;
+}
+.item:nth-of-type(3) {
+  --offset: 3;
+  background-color: #ff9770;
+  background: 
+    url("./assets/rosy_photo_1.jpg");
+  background-size: cover;
+}
+.item:nth-of-type(4) {
+  --offset: 4;
+  background-color: #ffd670;
+    background: 
+    url("./assets/dpr_photo_1.jpg");
+  background-size: cover;
+}
+.item:nth-of-type(5) {
+  --offset: 5;
+  background-color: #e9ff70;
+      background: 
+    url("./assets/bruses_photo_1.jpg");
+  background-size: cover;
+}
+
+input:nth-of-type(1) {
+  grid-column: 2 / 3;
+  grid-row: 2 / 3;
+}
+input:nth-of-type(1):checked ~ #carousel {
+  --position: 1;
+}
+
+input:nth-of-type(2) {
+  grid-column: 3 / 4;
+  grid-row: 2 / 3;
+}
+input:nth-of-type(2):checked ~ #carousel {
+  --position: 2;
+}
+
+input:nth-of-type(3) {
+  grid-column: 4 /5;
+  grid-row: 2 / 3;
+}
+input:nth-of-type(3):checked ~ #carousel {
+  --position: 3;
+}
+
+input:nth-of-type(4) {
+  grid-column: 5 / 6;
+  grid-row: 2 / 3;
+}
+input:nth-of-type(4):checked ~ #carousel {
+  --position: 4;
+}
+
+input:nth-of-type(5) {
+  grid-column: 6 / 7;
+  grid-row: 2 / 3;
+}
+input:nth-of-type(5):checked ~ #carousel {
+  --position: 5;
+}
+
+h4 {
+  position: absolute;
+  text-align: center;
+  bottom: 0%;
+  left: 50%;
+  width: 300px;
+  height: 100px;
+  transform: translate(-50%, 20%);
+  background: linear-gradient(
+        rgba(0, 0, 0, 0.6),
+        rgba(0, 0, 0, 0.6)
+    );
+}
+
+footer {
+  text-align: center;
+  background-color: var(--blue);
+}
+
